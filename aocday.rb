@@ -55,6 +55,11 @@ class AoCDay
 
     day_part2 ||= day
 
+    if %w[true yes y 1 on].include? ENV['TEST']
+      require 'minitest/autorun'
+      return
+    end
+
     pp day.part1
     pp day_part2.part2
   end
@@ -64,6 +69,8 @@ class AoCDay
   end
 
   def self.inherited(base)
+    super
+
     TracePoint.trace(:end) do |t|
       if base == t.self
         base.finalize
