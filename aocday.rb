@@ -80,6 +80,9 @@ class AoCDay
     parent_class = self
 
     Object.const_set(test_class_name, Class.new(Minitest::Test) do
+      # To make part1 always run before part2.
+      i_suck_and_my_tests_are_order_dependent!
+
       define_method(:setup) do
         output_file = parent_class.file_path('outputs', type, nth)
         return unless output_file.exist?
