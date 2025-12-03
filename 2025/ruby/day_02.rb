@@ -81,7 +81,7 @@ end
 
 class Day02Test < Minitest::Test
   def setup
-    @day = Day02.new_from_input_file
+    @day = Day02.new
   end
 
   def test_next_double_pattern
