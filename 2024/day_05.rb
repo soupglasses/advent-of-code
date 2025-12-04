@@ -1,8 +1,8 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-require_relative '../../aocday'
-require_relative '../../std++'
+require_relative '../aocday'
+require_relative '../std++'
 
 class Day05 < AoCDay
   def setup(data)
@@ -11,11 +11,11 @@ class Day05 < AoCDay
     @comes_after =
       rules
       .lines
-      .map { |line| line.split("|").map(&:to_i) }
+      .map { |line| line.split('|').map(&:to_i) }
       .group_by(&:first)
       .transform_values { |values| values.flat_map(&:last) }
 
-    @updates = updates.lines.map { |line| line.split(",").map(&:to_i) }
+    @updates = updates.lines.map { |line| line.split(',').map(&:to_i) }
   end
 
   def valid?(line)

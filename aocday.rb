@@ -26,7 +26,7 @@ class AoCDay
 
   def self.file_path(folder, type, nth = nil)
     filename = "#{type}_#{day}#{nth ? "_#{nth}" : ''}.txt"
-    base_dir.join("../#{folder}", filename)
+    base_dir.join("#{folder}", filename)
   end
 
   def self.new_from_dynamic_file(type, nth)

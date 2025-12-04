@@ -1,7 +1,7 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-require_relative '../../aocday'
+require_relative '../aocday'
 
 class Day03 < AoCDay
   def setup(data)

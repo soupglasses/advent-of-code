@@ -1,6 +1,6 @@
 #!/usr/bin/env ruby
 
-require_relative '../../aocday'
+require_relative '../aocday'
 
 class Day08 < AoCDay
   def setup(input)
@@ -16,7 +16,8 @@ class Day08 < AoCDay
   end
 
   def steps_to_match(start, desired_end)
-    current, steps = start, 0
+    current = start
+    steps = 0
     until current.end_with?(desired_end)
       current = @table[current][@directions[steps % @directions.size]]
       steps += 1
@@ -30,8 +31,8 @@ class Day08 < AoCDay
 
   def part2
     @table.keys
-      .select { _1.end_with?('A') }
-      .map { |start| steps_to_match(start, 'Z') }
-      .reduce(&:lcm)
+          .select { _1.end_with?('A') }
+          .map { |start| steps_to_match(start, 'Z') }
+          .reduce(&:lcm)
   end
 end

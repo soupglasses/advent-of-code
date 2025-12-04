@@ -4,6 +4,7 @@ Day 04: Ceres Search
 
 https://adventofcode.com/2024/day/4
 """
+
 import sys
 import os
 
@@ -37,7 +38,14 @@ def find_xmas_patterns(matrix):
         for col in range(cols):
             for d_row, d_col in DIRECTIONS:
                 if 0 <= row + 3 * d_row < rows and 0 <= col + 3 * d_col < cols:
-                    sequence = "".join(map(chr, matrix[row + np.arange(4) * d_row, col + np.arange(4) * d_col]))
+                    sequence = "".join(
+                        map(
+                            chr,
+                            matrix[
+                                row + np.arange(4) * d_row, col + np.arange(4) * d_col
+                            ],
+                        )
+                    )
                     if sequence == "XMAS":
                         matches.append((row, col, (d_row, d_col)))
 
@@ -46,11 +54,13 @@ def find_xmas_patterns(matrix):
 
 def find_x_mas_patterns(matrix):
     # Avoid accidental matches with f.x. ord("X") == 89, only choose primes after ord("Z") == 90:
-    kernel = np.array([
-        [101,  0, 103],  # M . S
-        [  0, 97,   0],  # . A .
-        [103,  0, 101],  # M . S
-    ])
+    kernel = np.array(
+        [
+            [101, 0, 103],  # M . S
+            [0, 97, 0],  # . A .
+            [103, 0, 101],  # M . S
+        ]
+    )
 
     # The X-MAS pattern encoded using prime numbers.
     x_mas_sum = (
@@ -76,9 +86,9 @@ def cli():
     if len(sys.argv) >= 2:
         path = sys.argv[1]
     elif os.getenv("AOC_ATTEMPT") in ["true", "yes", "y", "1", "on"]:
-        path = f"../inputs/input_{DAY}.txt"
+        path = f"inputs/input_{DAY}.txt"
     else:
-        path = f"../inputs/example_{DAY}.txt"
+        path = f"inputs/example_{DAY}.txt"
 
     with open(path, encoding="utf-8") as f:
         data = parse_data(f.read())

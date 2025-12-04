@@ -1,6 +1,6 @@
 #!/usr/bin/env ruby
 
-require_relative '../../aocday'
+require_relative '../aocday'
 
 class Day09 < AoCDay
   def setup(input)
@@ -23,6 +23,7 @@ class Day09 < AoCDay
   def next_in_sequence(sequence)
     # Base case: If all elements are the same, the rate of change is zero, and no further derivatives exist.
     return sequence.first if sequence.uniq.length == 1
+
     # Recursive case: Otherwise, find the next derivative and add the last element to it.
     next_in_sequence(derivative_from_differences(sequence)) + sequence.last
   end

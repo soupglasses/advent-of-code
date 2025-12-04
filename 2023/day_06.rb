@@ -1,6 +1,6 @@
 #!/usr/bin/env ruby
 
-require_relative '../../aocday'
+require_relative '../aocday'
 
 class Day06 < AoCDay
   def setup(input)
@@ -23,10 +23,12 @@ class Day06 < AoCDay
 
   def total_faster_solutions(time_ms, record_distance)
     # Find roots of: x^2 - tx + d < 0
-    a, b, c = 1, -time_ms, record_distance
-    d = Math.sqrt(b**2 - 4*a*c)
-    x_max = (-b + d) / 2*a
-    x_min = (-b - d) / 2*a
+    a = 1
+    b = -time_ms
+    c = record_distance
+    d = Math.sqrt(b**2 - 4 * a * c)
+    x_max = (-b + d) / 2 * a
+    x_min = (-b - d) / 2 * a
 
     # Return inclusive size of integer solutions
     prev_digit(x_max) - next_digit(x_min) + 1

@@ -41,6 +41,6 @@ def part2(races : Array(Tuple(BigInt, BigInt))) : BigInt
   total_faster_solutions(race[0], race[1])
 end
 
-data = parse(File.read("../inputs/example_06.txt"))
+data = parse(File.read("inputs/example_06.txt"))
 puts(part1(data))
 puts(part2(data))
