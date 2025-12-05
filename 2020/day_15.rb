@@ -15,13 +15,13 @@ class Day15 < AoCDay
   def play_game(nums, end_turn)
     game = nums.each_with_index.to_h
     last_played = nums.last
-    new = true
+    new_number = true
 
     ((nums.length + 1)..end_turn).each do |turn|
-      if new
+      if new_number
         game[last_played] = turn - 2
         last_played = 0
-        new = false
+        new_number = false
         next
       end
 
@@ -29,7 +29,7 @@ class Day15 < AoCDay
       game[last_played] = turn - 2
       last_played = turn - 2 - count
 
-      new = true unless game.include?(last_played)
+      new_number = true unless game.include?(last_played)
     end
 
     last_played
