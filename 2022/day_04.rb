@@ -1,7 +1,5 @@
 #!/usr/bin/env ruby
 
-require_relative '../std++'
-
 PATH = ARGV[0] || File.join(__dir__, 'inputs', 'example_04.txt')
 
 camp_assignment_pairs = File.read(PATH).chomp.split("\n")
@@ -18,7 +16,7 @@ def part_1(data)
 end
 
 def part_2(data)
-  data.count { _1.intersect?(_2) }
+  data.count { _1.overlap?(_2) }
 end
 
 puts part_1(camp_assignment_pairs)
