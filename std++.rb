@@ -67,14 +67,7 @@ end
 
 class Range
   def disjoint?(other)
-    !intersect?(other)
-  end
-
-  def intersect?(other)
-    # Uses `self.max` to support exclusive ranges correctly.
-    return true if self.begin <= other.begin && other.begin <= max
-
-    true if other.begin <= self.begin && self.begin <= other.max
+    !overlap?(other)
   end
 
   def intersection(other)
@@ -88,7 +81,7 @@ class Range
   end
 
   def touching?(other)
-    intersect?(other) || adjacent?(other)
+    overlap?(other) || adjacent?(other)
   end
 
   def union(other)
