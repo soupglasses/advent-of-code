@@ -3,7 +3,6 @@
 
 require_relative '../aocday'
 require_relative '../std++'
-require 'minitest'
 
 class Day05 < AoCDay
   def setup(data)
