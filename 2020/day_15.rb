@@ -2,7 +2,6 @@
 # frozen_string_literal: true
 
 require_relative '../aocday'
-require_relative '../std++'
 
 class Day15 < AoCDay
   def setup(data)
