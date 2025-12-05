@@ -31,7 +31,7 @@ def parse_data() -> Data:
 
 
 def lonely_cells(data: Data) -> Data:
-    neighbours = ndimage.convolve(data, KERNEL, mode="constant", cval=0)
+    neighbours = ndimage.correlate(data, KERNEL, mode="constant", cval=0)
     return (neighbours < 4) & (data == 1)
 
 
