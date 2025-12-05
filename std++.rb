@@ -47,7 +47,7 @@ class Integer
   end
 
   def end_with?(other)
-    return (self - other) % 10 ** other.length == 0
+    (self - other) % 10**other.length == 0
   end
 end
 
@@ -63,4 +63,41 @@ class Array
 
     size.odd? ? self[size / 2, 1] : self[(size / 2) - 1, 2]
   end
+end
+
+class Range
+  def disjoint?(other)
+    !intersect?(other)
+  end
+
+  def intersect?(other)
+    # Uses `self.max` to support exclusive ranges correctly.
+    return true if self.begin <= other.begin && other.begin <= max
+
+    true if other.begin <= self.begin && self.begin <= other.max
+  end
+
+  def intersection(other)
+    return nil if disjoint?(other)
+
+    Range.new([self.begin, other.begin].max, [max, other.max].min)
+  end
+
+  def adjacent?(other)
+    max + 1 == other.begin || other.max + 1 == self.begin
+  end
+
+  def touching?(other)
+    intersect?(other) || adjacent?(other)
+  end
+
+  def union(other)
+    # Joining union
+    return nil unless touching?(other)
+
+    Range.new([self.begin, other.begin].min, [max, other.max].max)
+  end
+
+  alias & intersection
+  alias | union
 end
