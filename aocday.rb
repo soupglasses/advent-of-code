@@ -12,21 +12,17 @@ class AoCDay
     name[/\d+/]
   end
 
-  def initialize(data = nil)
-    setup data if data
-  end
-
-  def setup(data)
-    raise NotImplementedError
-  end
-
   def self.base_dir
-    @base_dir ||= Pathname.new(new.method(:setup).source_location.first).dirname
+    @base_dir ||= begin
+      known_method = instance_method(:part1)
+      source_file = known_method.source_location&.first
+      source_file ? Pathname.new(source_file).dirname : Pathname.pwd
+    end
   end
 
   def self.file_path(folder, type, nth = nil)
     filename = "#{type}_#{day}#{nth ? "_#{nth}" : ''}.txt"
-    base_dir.join("#{folder}", filename)
+    base_dir.join(folder.to_s, filename)
   end
 
   def self.new_from_dynamic_file(type, nth)
@@ -108,7 +104,7 @@ class AoCDay
   end
 
   def self.finalize
-    run if caller.last.include?("/day_#{day}.rb:")
+    run if caller.last&.include?("/day_#{day}.rb:")
   end
 
   def self.inherited(base)
@@ -120,5 +116,13 @@ class AoCDay
         t.disable
       end
     end
+  end
+
+  def part1
+    raise NotImplementedError, "#{self.class}#part1 must be implemented"
+  end
+
+  def part2
+    raise NotImplementedError, "#{self.class}#part2 must be implemented"
   end
 end

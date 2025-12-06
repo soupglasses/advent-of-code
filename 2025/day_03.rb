@@ -5,7 +5,7 @@ require_relative '../aocday'
 require 'minitest'
 
 class Day03 < AoCDay
-  def setup(data)
+  def initialize(data)
     @battery_banks =
       data
       .split("\n")
@@ -41,7 +41,7 @@ end
 
 class Day03Test < Minitest::Test
   def setup
-    @day = Day03.new
+    @day = Day03.new_from_example_file
   end
 
   def test_max_in_bank_two

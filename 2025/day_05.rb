@@ -5,7 +5,7 @@ require_relative '../aocday'
 require_relative '../std++'
 
 class Day05 < AoCDay
-  def setup(data)
+  def initialize(data)
     ranges, ingredients =
       data
       .split("\n\n", 2)

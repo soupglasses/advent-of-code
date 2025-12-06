@@ -3,7 +3,7 @@
 require_relative '../aocday'
 
 class Day09 < AoCDay
-  def setup(input)
+  def initialize(input)
     @points = input.split("\n").map(&method(:parse))
   end
 

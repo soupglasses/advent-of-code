@@ -6,7 +6,7 @@ require_relative '../aocday'
 RULE_REGEX = /\A(?<name>[A-Za-z ]+): (?<left_first>\d+)-(?<left_last>\d+) or (?<right_first>\d+)-(?<right_last>\d+)\Z/
 
 class Day16 < AoCDay
-  def setup(data)
+  def initialize(data)
     rules, ticket, nearby_tickets = data.split("\n\n", 3)
 
     @rules = rules.split("\n").map do |rule|

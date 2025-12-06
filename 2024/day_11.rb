@@ -5,7 +5,7 @@ require_relative '../aocday'
 require_relative '../std++'
 
 class Day11 < AoCDay
-  def setup(data)
+  def initialize(data)
     @items = data.split(' ').map(&:to_i)
   end
 

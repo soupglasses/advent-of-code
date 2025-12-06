@@ -5,7 +5,7 @@ require_relative '../aocday'
 require_relative '../std++'
 
 class Day07 < AoCDay
-  def setup(data)
+  def initialize(data)
     @evaluations = data.lines.map { _1.scan(/\d+/).map(&:to_i) }
   end
 

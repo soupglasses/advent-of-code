@@ -3,7 +3,7 @@
 require_relative '../aocday'
 
 class Day06 < AoCDay
-  def setup(input)
+  def initialize(input)
     @races = parse(input.split("\n"))
   end
 

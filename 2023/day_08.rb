@@ -3,7 +3,7 @@
 require_relative '../aocday'
 
 class Day08 < AoCDay
-  def setup(input)
+  def initialize(input)
     @directions, @table = parse(input.split("\n"))
   end
 

@@ -5,7 +5,7 @@ require_relative '../aocday'
 require 'minitest'
 
 class Day01 < AoCDay
-  def setup(data)
+  def initialize(data)
     @lists =
       data
       .scan(/([LR])(\d+)/)
@@ -42,7 +42,7 @@ end
 
 class Day01Test < Minitest::Test
   def setup
-    @day = Day01.new
+    @day = Day01.new_from_example_file
   end
 
   def test_count_passes_over_zero_sanity

@@ -9,7 +9,7 @@ class Day01 < AoCDay
     'eight' => 8, 'nine' => 9
   }
 
-  def setup(data)
+  def initialize(data)
     @lines = data.split("\n")
   end
 

@@ -4,7 +4,7 @@
 require_relative '../aocday'
 
 class Day03 < AoCDay
-  def setup(data)
+  def initialize(data)
     @data = data
   end
 

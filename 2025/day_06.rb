@@ -4,7 +4,7 @@
 require_relative '../aocday'
 
 class Day06 < AoCDay
-  def setup(data)
+  def initialize(data)
     *numbers, operators = data.split("\n")
 
     @numbers = numbers

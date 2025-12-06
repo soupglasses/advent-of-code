@@ -5,7 +5,7 @@ require_relative '../aocday'
 require_relative '../std++'
 
 class Day05 < AoCDay
-  def setup(data)
+  def initialize(data)
     rules, updates = data.split("\n\n")
 
     @comes_after =

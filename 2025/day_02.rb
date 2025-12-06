@@ -5,7 +5,7 @@ require_relative '../aocday'
 require 'minitest'
 
 class Day02 < AoCDay
-  def setup(data)
+  def initialize(data)
     @id_ranges =
       data
       .split(',')
@@ -81,7 +81,7 @@ end
 
 class Day02Test < Minitest::Test
   def setup
-    @day = Day02.new
+    @day = Day02.new_from_example_file
   end
 
   def test_next_double_pattern

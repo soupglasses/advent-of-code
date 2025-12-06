@@ -4,7 +4,7 @@
 require_relative '../aocday'
 
 class Day01 < AoCDay
-  def setup(data)
+  def initialize(data)
     @lists =
       data
       .scan(/(\d+)\s+(\d+)/)
