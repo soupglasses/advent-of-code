@@ -16,18 +16,12 @@ KERNEL = np.array([[1, 1, 1], [1, 0, 1], [1, 1, 1]])
 
 
 def parse_data() -> Data:
-    if len(sys.argv) >= 2:
-        path = sys.argv[1]
-    else:
-        path = f"inputs/example_{DAY}.txt"
+    path = sys.argv[1] if len(sys.argv) >= 2 else f"inputs/example_{DAY}.txt"
 
-    with open(path, encoding="utf-8") as f:
-        raw = f.read()
-        lines = raw.split()
+    with open(path, encoding="utf-8") as file:
+        lines = file.read().split()
 
-    data = np.array([[1 if c == "@" else 0 for c in line] for line in lines])
-
-    return data
+    return np.array([[1 if char == "@" else 0 for char in line] for line in lines])
 
 
 def lonely_cells(data: Data) -> Data:
@@ -41,17 +35,9 @@ def part_1(data: Data):
 
 def part_2(data: Data):
     count = 0
-
-    while True:
-        lonely = lonely_cells(data)
-        sum = lonely.sum()
-
-        if sum == 0:
-            break
-
-        count += sum
+    while (lonely := lonely_cells(data)).any():
+        count += lonely.sum()
         data = data - lonely
-
     return count
 
 
