@@ -12,6 +12,10 @@ class AoCDay
     name[/\d+/]
   end
 
+  def initialize(data)
+    raise NotImplementedError, "#{self.class}#initialize(data) must be implemented without super"
+  end
+
   def self.base_dir
     @base_dir ||= begin
       known_method = instance_method(:part1)
