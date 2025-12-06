@@ -7,13 +7,21 @@ require 'pathname'
 # It abstracts the process of loading input and example data, and provides
 # a standardized structure for solving challenge tasks part 1 and part 2.
 class AoCDay
+  def initialize(data)
+    raise NotImplementedError, "#{self.class}#initialize(data) must be implemented without super"
+  end
+
+  def part1
+    raise NotImplementedError, "#{self.class}#part1() must be implemented"
+  end
+
+  def part2
+    raise NotImplementedError, "#{self.class}#part2() must be implemented"
+  end
+
   def self.day
     # Extracts the day from the class name.
     name[/\d+/]
-  end
-
-  def initialize(data)
-    raise NotImplementedError, "#{self.class}#initialize(data) must be implemented without super"
   end
 
   def self.base_dir
@@ -120,13 +128,5 @@ class AoCDay
         t.disable
       end
     end
-  end
-
-  def part1
-    raise NotImplementedError, "#{self.class}#part1 must be implemented"
-  end
-
-  def part2
-    raise NotImplementedError, "#{self.class}#part2 must be implemented"
   end
 end
