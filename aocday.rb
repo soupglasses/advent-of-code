@@ -249,7 +249,7 @@ class AoCDay
   #   42
   #   67
   #
-  # @note Requires gems 'minitest' and 'active_support' to be installed
+  # @note Requires gem 'active_support' to be installed
   #
   # @api private
   def self.create_test_class(type, nth = nil)
