@@ -33,7 +33,6 @@ def count_clusters(points: Data, n_edges: int) -> np.ndarray:
     distances = pdist(points)
 
     # Rough sorting to find the n smallest edges.
-    n_edges = min(n_edges, distances.size)
     nearest_indices = np.argpartition(distances, n_edges - 1)[:n_edges]
 
     # Restore point-indexes from the flattened upper-triangle representation.
