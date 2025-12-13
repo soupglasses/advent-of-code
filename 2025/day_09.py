@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Day 08: Playground
+Day 09: Movie Theater
 
-https://adventofcode.com/2025/day/8
+https://adventofcode.com/2025/day/9
 """
 
 import sys
