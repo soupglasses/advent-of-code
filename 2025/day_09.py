@@ -16,7 +16,7 @@ class Day09:
         path = sys.argv[1] if len(sys.argv) >= 2 else "inputs/example_09.txt"
 
         with open(path, encoding="utf-8") as file:
-            lines = file.read().split()
+            lines = file.read().splitlines()
 
         self.points = [
             Point(int(x), int(y)) for x, y in (line.split(",", 1) for line in lines)

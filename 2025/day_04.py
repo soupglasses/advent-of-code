@@ -19,7 +19,7 @@ def parse_data() -> Data:
     path = sys.argv[1] if len(sys.argv) >= 2 else f"inputs/example_{DAY}.txt"
 
     with open(path, encoding="utf-8") as file:
-        lines = file.read().split()
+        lines = file.read().splitlines()
 
     return np.array([[1 if char == "@" else 0 for char in line] for line in lines])
 
