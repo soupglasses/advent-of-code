@@ -51,9 +51,7 @@ def parse_data() -> Data:
     return machines
 
 
-def z3_solver(
-    button_groups: ButtonGroups, targets: tuple[int, ...], use_modulo: bool
-) -> int:
+def z3_solver(button_groups: ButtonGroups, targets: Targets, use_modulo: bool) -> int:
     presses = [z3.Int(f"press{button_idx}") for button_idx in range(len(button_groups))]
 
     solver = z3.Optimize()
