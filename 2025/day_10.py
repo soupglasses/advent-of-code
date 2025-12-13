@@ -7,25 +7,17 @@ https://adventofcode.com/2025/day/10
 
 import re
 import sys
-from collections import deque
-from dataclasses import dataclass
-from typing import Callable
+
+import z3
 
 DAY = "10"
 
-Indicators = tuple[int, ...]
+Targets = tuple[int, ...]
+Indicators = Targets
+Joltages = Targets
 ButtonGroup = tuple[int, ...]
 ButtonGroups = list[ButtonGroup]
-Joltages = tuple[int, ...]
 Machine = tuple[Indicators, ButtonGroups, Joltages]
-
-
-@dataclass
-class State:
-    state: tuple[int, ...]
-    button_group: tuple[int, ...]
-    depth: int
-
 
 Data = list[Machine]
 
@@ -59,61 +51,39 @@ def parse_data() -> Data:
     return machines
 
 
-def toggle_indicators(
-    indicators: tuple[int, ...], buttons: ButtonGroup
-) -> tuple[int, ...]:
-    indicators_list = list(indicators)
-    for button in buttons:
-        indicators_list[button] = 0 if indicators_list[button] else 1
-    return tuple(indicators_list)
-
-
-def sum_joltages(joltages: tuple[int, ...], buttons: ButtonGroup) -> tuple[int, ...]:
-    joltages_list = list(joltages)
-    for button in buttons:
-        joltages_list[button] += 1
-    return tuple(joltages_list)
-
-
-def BFS(
-    next_state_func: Callable[[tuple[int, ...], ButtonGroup], tuple[int, ...]],
-    target: tuple[int, ...],
-    button_groups: ButtonGroups,
+def z3_solver(
+    button_groups: ButtonGroups, targets: tuple[int, ...], use_modulo: bool
 ) -> int:
-    initial = tuple([0] * len(target))
+    presses = [z3.Int(f"press{button_idx}") for button_idx in range(len(button_groups))]
 
-    visited = set()
-    queue = deque(State(initial, button_group, 0) for button_group in button_groups)
+    solver = z3.Optimize()
+    solver.add(*[press >= 0 for press in presses])
 
-    while queue:
-        state = queue.popleft()
-        state_key = (state.state, state.button_group)
+    for position_idx, target_value in enumerate(targets):
+        total = sum(
+            presses[button_idx]
+            for button_idx, button_group in enumerate(button_groups)
+            if position_idx in button_group
+        )
+        solver.add(total % 2 == target_value if use_modulo else total == target_value)
 
-        if state_key in visited:
-            continue
-        visited.add(state_key)
+    solver.minimize(sum(presses))
+    assert solver.check() == z3.sat
 
-        next_state = next_state_func(state.state, state.button_group)
-
-        if next_state == target:
-            return state.depth + 1
-
-        for buttons in button_groups:
-            queue.append(State(next_state, buttons, state.depth + 1))
-
-    raise RuntimeError("No solution found")
+    model = solver.model()
+    return sum(model[press].as_long() for press in presses)  # type: ignore
 
 
 def part_1(machines: Data) -> int:
     return sum(
-        BFS(toggle_indicators, indicators, button_groups)
+        z3_solver(button_groups, indicators, use_modulo=True)
         for indicators, button_groups, _ in machines
     )
 
 
 def part_2(machines: Data) -> int:
     return sum(
-        BFS(sum_joltages, joltages, button_groups)
+        z3_solver(button_groups, joltages, use_modulo=False)
         for _, button_groups, joltages in machines
     )
 
