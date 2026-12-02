@@ -22,16 +22,18 @@ def parse_data() -> Data:
         return [0] + [COLORS.index(c) for c in file.read().strip()]
 
 
-def dist(a: int, b: int) -> int:
-    return (b - a - 1) % N + 1
-
-
 def part_1(data: Data) -> int:
-    return sum(dist(a, b) for a, b in pairwise(data))
+    # Steps between wraps add up to a full lap: r->o->y->r scores the same as r->r.
+    # So count wraps (b <= a) as N each, plus how far past r we end (since we start on r).
+    return N * sum(b <= a for a, b in pairwise(data)) + data[-1]
 
 
 def part_2(data: Data) -> int:
-    return part_1(sorted(data, key=lambda c: -c % N))
+    # Duplicates score a perfect N. The best colors after go backwards from r
+    # r->v->b->..., each losing 1 from perfect. Like part 1 the losses add up:
+    # r->v->b loses the same as r->b. So score every step as perfect, then subtract
+    # the loss of reaching the color furtherst away from r (since we start on r).
+    return N * (len(data) - 1) - (N - min(c or N for c in data))
 
 
 def main():
